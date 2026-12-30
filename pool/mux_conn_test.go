@@ -74,7 +74,7 @@ func TestMuxConn_OpenStream(t *testing.T) {
 	assert.NoError(t, err)
 
 	// Wait for accept to complete
-	<-acceptDone
+	require.NoError(t, <-acceptDone)
 }
 
 func TestMuxConn_OpenStream_WhenClosed(t *testing.T) {
