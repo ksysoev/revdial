@@ -23,10 +23,10 @@ func (s *LeastStreamsSelector) Select(conns []*MuxConn) *MuxConn {
 		return nil
 	}
 
-	best := conns[0]
+	best := conns[0] //nolint:gosec // len is checked above
 	minStreams := best.NumStreams()
 
-	for _, conn := range conns[1:] {
+	for _, conn := range conns[1:] { //nolint:gosec // len is checked above
 		n := conn.NumStreams()
 		if n < minStreams {
 			minStreams = n
